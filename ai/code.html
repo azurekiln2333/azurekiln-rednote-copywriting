@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina AI - Generator Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#434654",
+                      "on-primary-fixed": "#00174d",
+                      "secondary-fixed": "#dae4ee",
+                      "primary": "#003fb1",
+                      "tertiary-fixed": "#ffdbcf",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed-variant": "#003dab",
+                      "on-background": "#151c27",
+                      "on-surface": "#151c27",
+                      "surface-dim": "#d3daea",
+                      "surface-container": "#e7eefe",
+                      "inverse-primary": "#b5c4ff",
+                      "on-primary-container": "#d4dcff",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "surface-tint": "#1353d8",
+                      "secondary-fixed-dim": "#bec8d1",
+                      "surface-container-lowest": "#ffffff",
+                      "background": "#f9f9ff",
+                      "secondary-container": "#dae4ee",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#3e4850",
+                      "surface-container-high": "#e2e8f8",
+                      "on-tertiary-container": "#ffd4c5",
+                      "secondary": "#566068",
+                      "on-tertiary-fixed": "#380d00",
+                      "outline": "#737686",
+                      "surface-bright": "#f9f9ff",
+                      "error-container": "#ffdad6",
+                      "primary-container": "#1a56db",
+                      "on-secondary": "#ffffff",
+                      "inverse-surface": "#2a313d",
+                      "error": "#ba1a1a",
+                      "inverse-on-surface": "#ebf1ff",
+                      "primary-fixed-dim": "#b5c4ff",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#dce2f3",
+                      "surface": "#f9f9ff",
+                      "on-secondary-container": "#5c666e",
+                      "outline-variant": "#c3c5d7",
+                      "surface-container-highest": "#dce2f3",
+                      "on-secondary-fixed": "#131d24",
+                      "primary-fixed": "#dbe1ff",
+                      "tertiary-container": "#ad3b00",
+                      "on-tertiary-fixed-variant": "#802a00",
+                      "surface-container-low": "#f0f3ff",
+                      "tertiary": "#852b00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-sm": "8px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "stack-md": "16px",
+                      "unit": "4px",
+                      "margin-desktop": "48px",
+                      "container-max": "1280px",
+                      "stack-lg": "32px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Geist"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Geist"
+                      ],
+                      "label-sm": [
+                              "Geist"
+                      ],
+                      "display": [
+                              "Geist"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist"
+                      ],
+                      "label-md": [
+                              "Geist"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+          .ambient-shadow {
+              box-shadow: 0px 4px 20px rgba(26, 86, 219, 0.05);
+          }
+          .glass-panel {
+              background: rgba(255, 255, 255, 0.8);
+              backdrop-filter: blur(12px);
+              -webkit-backdrop-filter: blur(12px);
+          }
+          .ai-gradient {
+              background: linear-gradient(135deg, #1A56DB 0%, #3B82F6 100%);
+          }
+      </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex selection:bg-surface-container-high selection:text-primary">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-secondary-fixed flex flex-col py-stack-lg px-stack-md z-40 hidden md:flex">
+<!-- Header -->
+<div class="mb-stack-lg flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden shrink-0 border border-secondary-fixed">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A minimalist, abstract avatar for a user profile in a high-tech UI environment. The design features simple geometric shapes, primarily circles, using subtle gradients of light blue and pristine white. The lighting is soft and ambient, creating a modern, clean, and professional appearance suitable for a premium software application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB250QsoUihSVoM2P9cX9uvzMQTvC6Ks1BzFpyw6ZiGKRsbq-h_DE7rX9dQjEsfW2Oi-r2Xu82zX9P8ckrtP-3xMwSGk2q4J776yJ0EwObVJH9Ua83KZiA38EPnKjQmUSs4nOAoVJVpX_xP1qVvBr78B6ES69dZ_K9WNwh0jeroNQ4kx0OnSXsFW_6TfKVz83ZDcZCwPZcu6qGKPdBOjzrzLebs_h1bFRvjbHsxs57ovMiKMaMaqCg"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary truncate">Copywriter Studio</h1>
+<p class="font-body-sm text-body-sm text-secondary truncate">Pro Plan</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="mb-stack-lg w-full bg-primary-container text-on-primary rounded-lg py-3 px-4 font-label-md text-label-md hover:bg-primary transition-colors flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 20px;">add</span>
+            New Generation
+        </button>
+<!-- Main Navigation -->
+<nav class="flex-1 space-y-2">
+<!-- Active: Generator -->
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container font-semibold rounded-lg active:scale-95 transition-transform group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:text-primary-container transition-colors" data-icon="edit_note" data-weight="fill" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+<span class="font-label-md text-label-md">Generator</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-secondary-fixed transition-all active:scale-95 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container transition-colors" data-icon="grid_view">grid_view</span>
+<span class="font-label-md text-label-md">Templates</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-secondary-fixed transition-all active:scale-95 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container transition-colors" data-icon="history">history</span>
+<span class="font-label-md text-label-md">History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-secondary-fixed transition-all active:scale-95 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container transition-colors" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- Footer Navigation -->
+<div class="mt-auto space-y-2 pt-stack-md border-t border-secondary-fixed">
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-secondary-fixed transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined text-sm group-hover:text-primary-container transition-colors" data-icon="help">help</span>
+<span class="font-label-sm text-label-sm">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-secondary-fixed transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined text-sm group-hover:text-primary-container transition-colors" data-icon="logout">logout</span>
+<span class="font-label-sm text-label-sm">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 min-h-screen flex flex-col p-margin-mobile md:p-margin-desktop bg-surface-bright">
+<!-- Workspace Header (Mobile only - hidden on desktop where sidebar provides context) -->
+<header class="md:hidden flex items-center justify-between mb-stack-md">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Generator</h1>
+<button class="p-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Grid Layout -->
+<div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter max-w-container-max mx-auto w-full">
+<!-- Left Column: Input Panel (Takes up 5 columns on large screens) -->
+<section class="lg:col-span-5 flex flex-col gap-stack-md">
+<div class="bg-surface-container-lowest border border-[#EBF5FF] rounded-xl p-6 ambient-shadow flex-1 flex flex-col h-full relative overflow-hidden glass-panel">
+<!-- Subtle background decoration -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-surface-container rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-md">Prompt Instructions</h2>
+<div class="flex-1 flex flex-col gap-stack-md">
+<!-- Textarea Input -->
+<div class="flex-1 flex flex-col">
+<label class="font-label-md text-label-md text-on-surface-variant mb-2" for="promptInput">What would you like to write?</label>
+<textarea class="w-full flex-1 min-h-[200px] bg-surface-bright border border-[#EBF5FF] rounded-lg p-4 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none shadow-sm placeholder:text-secondary-fixed-dim" id="promptInput" placeholder="Describe your topic, audience, and key points..."></textarea>
+</div>
+<!-- Configuration Options (Bento-style mini grid) -->
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant mb-2 block" for="toneSelect">Tone</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-bright border border-[#EBF5FF] rounded-lg py-2.5 pl-4 pr-10 font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all shadow-sm" id="toneSelect">
+<option value="professional">Professional</option>
+<option value="casual">Casual</option>
+<option value="persuasive">Persuasive</option>
+<option value="enthusiastic">Enthusiastic</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary pointer-events-none text-sm">expand_more</span>
+</div>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant mb-2 block" for="lengthSelect">Length</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-bright border border-[#EBF5FF] rounded-lg py-2.5 pl-4 pr-10 font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all shadow-sm" id="lengthSelect">
+<option value="short">Short (~100 words)</option>
+<option selected="" value="medium">Medium (~300 words)</option>
+<option value="long">Long (~600 words)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary pointer-events-none text-sm">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Keywords / Tags -->
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant mb-2 block">Keywords (Optional)</label>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 bg-[#EBF5FF] text-[#1A56DB] px-3 py-1 rounded-full font-label-sm text-label-sm">
+                                     SEO Strategy <button class="hover:text-primary-fixed-variant transition-colors"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1 bg-[#EBF5FF] text-[#1A56DB] px-3 py-1 rounded-full font-label-sm text-label-sm">
+                                     AI Tools <button class="hover:text-primary-fixed-variant transition-colors"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<button class="inline-flex items-center justify-center w-6 h-6 rounded-full border border-dashed border-[#1A56DB] text-[#1A56DB] hover:bg-[#EBF5FF] transition-colors">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Generate Action -->
+<div class="mt-stack-md pt-stack-md border-t border-[#EBF5FF]">
+<button class="w-full ai-gradient text-on-primary rounded-xl py-3 px-6 font-label-md text-label-md shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 group relative overflow-hidden">
+<span class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></span>
+<span class="material-symbols-outlined" style="font-size: 20px;">auto_awesome</span>
+                            Generate Content
+                        </button>
+</div>
+</div>
+</section>
+<!-- Right Column: Preview Area (Takes up 7 columns on large screens) -->
+<section class="lg:col-span-7 flex flex-col h-full min-h-[600px]">
+<div class="bg-surface-container-lowest border border-[#EBF5FF] rounded-xl ambient-shadow flex-1 flex flex-col overflow-hidden relative">
+<!-- Toolbar / Header -->
+<div class="px-6 py-4 border-b border-[#EBF5FF] flex items-center justify-between bg-surface-bright/50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed-dim" style="font-size: 20px;">description</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Generated Output</span>
+</div>
+<div class="flex items-center gap-2">
+<!-- Ghost Button pattern for secondary actions -->
+<button class="text-[#1A56DB] hover:bg-[#EBF5FF] bg-transparent rounded-lg px-3 py-1.5 font-label-sm text-label-sm transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 16px;">save</span>
+                                Save
+                            </button>
+<button class="text-[#1A56DB] hover:bg-[#EBF5FF] bg-transparent rounded-lg px-3 py-1.5 font-label-sm text-label-sm transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 16px;">content_copy</span>
+                                Copy
+                            </button>
+<div class="w-px h-4 bg-outline-variant mx-1"></div>
+<button class="text-secondary hover:text-on-surface transition-colors p-1 rounded-md hover:bg-surface-variant">
+<span class="material-symbols-outlined" style="font-size: 18px;">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Editor Workspace (Empty/Placeholder State vs Filled state could be toggled via JS, showing filled here) -->
+<div class="flex-1 p-8 overflow-y-auto bg-white" contenteditable="true">
+<!-- Floating Formatting Toolbar (simulated, usually position absolute based on selection) -->
+<div class="absolute top-20 left-1/2 -translate-x-1/2 bg-[#1F2937] text-white rounded-lg px-3 py-1.5 shadow-lg flex items-center gap-1 opacity-0 pointer-events-none transition-opacity z-10" id="simulated-toolbar">
+<button class="p-1 hover:bg-white/20 rounded transition-colors"><span class="font-bold text-sm px-1">B</span></button>
+<button class="p-1 hover:bg-white/20 rounded transition-colors"><span class="italic text-sm px-1">I</span></button>
+<button class="p-1 hover:bg-white/20 rounded transition-colors"><span class="underline text-sm px-1">U</span></button>
+<div class="w-px h-4 bg-white/20 mx-1"></div>
+<button class="p-1 hover:bg-white/20 rounded transition-colors flex items-center"><span class="material-symbols-outlined" style="font-size: 16px;">format_list_bulleted</span></button>
+</div>
+<article class="prose prose-blue max-w-[800px] mx-auto font-body-md text-body-md text-on-surface leading-relaxed outline-none">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-6">The Future of AI in Modern Workflows</h2>
+<p class="mb-4 text-on-surface-variant">Artificial Intelligence is rapidly transitioning from a novelty technology to an essential infrastructure component for businesses worldwide. As organizations seek to improve efficiency and reduce cognitive load on their workforce, implementing AI-driven tools has become a critical strategic priority.</p>
+<p class="mb-4 text-on-surface-variant">One of the most significant impacts is seen in content creation and data synthesis. Rather than replacing human creativity, these tools act as sophisticated "co-pilots," providing structured frameworks, generating foundational drafts, and offering intelligent suggestions that elevate the final output.</p>
+<ul class="list-disc pl-5 mb-4 text-on-surface-variant space-y-2">
+<li><strong>Enhanced Productivity:</strong> Automating repetitive tasks frees up valuable time for strategic thinking.</li>
+<li><strong>Consistent Quality:</strong> AI models ensure a baseline level of consistency in tone, formatting, and structural integrity.</li>
+<li><strong>Scalable Operations:</strong> Businesses can scale their content operations without linearly increasing their headcount.</li>
+</ul>
+<p class="text-on-surface-variant">The next frontier involves deeper integration into specialized workflows, where AI agents can proactively identify bottlenecks and suggest optimized processes based on real-time data analysis.</p>
+</article>
+</div>
+<!-- Bottom status bar -->
+<div class="px-4 py-2 border-t border-[#EBF5FF] bg-surface-bright flex justify-between items-center text-secondary font-body-sm text-body-sm">
+<span>184 Words | 1,204 Characters</span>
+<div class="flex items-center gap-2">
+<span class="flex h-2 w-2 rounded-full bg-green-500"></span>
+                            Saved just now
+                        </div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only Fallback) - Suppressed per rules for semantic workspace, but included if viewed as a primary destination. Since "Generator" is the main tool, we suppress the shell contextually per the task instructions if it's a focused task, but SideNav is requested. For mobile responsiveness, we map it to a bottom bar. -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface border-t border-surface-container-high pb-safe flex justify-around items-center h-16 z-50 ambient-shadow">
+<a class="flex flex-col items-center justify-center w-full h-full text-primary" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+<span class="font-label-sm text-[10px] font-semibold">Generator</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-secondary hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">grid_view</span>
+<span class="font-label-sm text-[10px]">Templates</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-secondary hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">history</span>
+<span class="font-label-sm text-[10px]">History</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-secondary hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="font-label-sm text-[10px]">Settings</span>
+</a>
+</nav>
+<!-- Simple interaction script for demonstration -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const editor = document.querySelector('[contenteditable="true"]');
+            const toolbar = document.getElementById('simulated-toolbar');
+
+            // Simulate floating toolbar on text selection (simplified logic)
+            editor.addEventListener('mouseup', () => {
+                const selection = window.getSelection();
+                if (selection.toString().length > 0) {
+                    toolbar.style.opacity = '1';
+                    toolbar.style.pointerEvents = 'auto';
+                } else {
+                    toolbar.style.opacity = '0';
+                    toolbar.style.pointerEvents = 'none';
+                }
+            });
+
+            // Hide toolbar when clicking elsewhere
+            document.addEventListener('mousedown', (e) => {
+                if (!editor.contains(e.target) && !toolbar.contains(e.target)) {
+                    toolbar.style.opacity = '0';
+                    toolbar.style.pointerEvents = 'none';
+                }
+            });
+        });
+    </script>
+</body></html>

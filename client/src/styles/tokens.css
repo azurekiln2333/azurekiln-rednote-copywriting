@@ -1,0 +1,85 @@
+/* ─────────────────────────────────────────────────────────────
+   Material Design 3 tokens — palette from the provided design spec.
+   Corner radii follow the MD3 shape scale, kept to the smaller
+   steps (8 / 12 / 16px) per request — no oversized rounding.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Neutral surfaces */
+  --md-background: #f9f9ff;
+  --md-surface: #f9f9ff;
+  --md-surface-bright: #f9f9ff;
+  --md-surface-dim: #d3daea;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f0f3ff;
+  --md-surface-container: #e7eefe;
+  --md-surface-container-high: #e2e8f8;
+  --md-surface-container-highest: #dce2f3;
+  --md-surface-variant: #dce2f3;
+
+  /* On-colors */
+  --md-on-surface: #151c27;
+  --md-on-surface-variant: #434654;
+  --md-on-background: #151c27;
+  --md-secondary: #566068;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #dae4ee;
+  --md-on-secondary-container: #5c666e;
+  --md-secondary-fixed: #dae4ee;
+
+  /* Primary */
+  --md-primary: #003fb1;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #1a56db; /* the demo's action blue */
+  --md-on-primary-container: #d4dcff;
+  --md-primary-fixed: #dbe1ff;
+  --md-primary-fixed-dim: #b5c4ff;
+  --md-on-primary-fixed: #00174d;
+  --md-on-primary-fixed-variant: #003dab;
+  --md-inverse-primary: #b5c4ff;
+  --md-surface-tint: #1353d8;
+
+  /* Accent pair used across the demo mockups */
+  --accent: #1a56db;
+  --accent-soft: #ebf5ff;
+
+  /* Tertiary */
+  --md-tertiary: #852b00;
+  --md-tertiary-container: #ad3b00;
+  --md-on-tertiary-container: #ffd4c5;
+
+  /* Error */
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #93000a;
+
+  /* Outline */
+  --md-outline: #737686;
+  --md-outline-variant: #c3c5d7;
+
+  /* Inverse */
+  --md-inverse-surface: #2a313d;
+  --md-inverse-on-surface: #ebf1ff;
+
+  /* MD3 shape scale (small steps) */
+  --radius-xs: 4px;
+  --radius-sm: 8px;   /* buttons, inputs, small tiles */
+  --radius-md: 12px;  /* cards, panels */
+  --radius-lg: 16px;  /* large containers, modals */
+  --radius-full: 999px; /* chips & pills */
+
+  /* Elevation */
+  --shadow-1: 0 4px 20px rgba(26, 86, 219, 0.05);
+  --shadow-2: 0 12px 32px rgba(0, 0, 0, 0.08);
+  --shadow-btn: 0 1px 2px rgba(21, 28, 39, 0.12);
+  --shadow-hover: 0 8px 28px rgba(26, 86, 219, 0.10);
+
+  /* Typography */
+  --font-head: 'Geist', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* Layout */
+  --sidebar-w: 256px;
+  --container-max: 1280px;
+  --toolbar-dark: #1f2937;
+}
