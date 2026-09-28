@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { randomUUID } from 'node:crypto'
-import { loadDb, saveDb, docStats } from '../seed.js'
+import { loadDb, saveDb, docStats } from '../data/documents.js'
 import { sanitizeHtml, escapeHtml, stripTags, countWords, titleFromPrompt } from '../util/text.js'
 import { findTemplate } from '../data/templates.js'
 

@@ -1,6 +1,6 @@
 # Copywriter Studio — AI 文案工作台
 
-前后端分离的 AI 文案生成工具：**Node.js (Express) 后端 + Vue 3 (Vite) 前端**，UI 按 `syntactic_precision/DESIGN.md` 的 Material Design 3 令牌实现，样式复刻给定的四个 demo 页面（落地页 / 生成器工作台 / 模板库 / 历史记录）。
+前后端分离的 AI 文案生成工具：**Node.js (Express) 后端 + Vue 3 (Vite) 前端**，包含生成器、模板库、历史记录和设置页面。
 
 内置**本地文案引擎**——无需任何 API Key 即可离线生成结构化文案（中英文自动识别，含小红书种草笔记、爆款标题、探店、好物合集等格式）；也可在设置页一键切换到任意 **OpenAI 兼容 API**（OpenAI / DeepSeek / Moonshot / Ollama 等）。
 
@@ -31,7 +31,7 @@ cd client && npm run build   # 产物输出到 client/dist
 cd server && npm start       # 访问 http://localhost:3001 即可（自动托管 dist + SPA 回退）
 ```
 
-首次启动自动播种 14 篇示例文档（`server/data/db.json`），删除该文件即可重新播种。
+首次启动时历史记录为空；保存文案后会在 `server/data/db.json` 中建立本地数据文件。设置保存于 `server/data/settings.json`，这两个运行时文件不会纳入 Git。
 
 ## 接入 OpenAI 兼容 API（可选）
 
@@ -73,9 +73,9 @@ POST   /api/settings/test      供应商连接测试
 │       ├── services/
 │       │   ├── engine.js    # 本地文案引擎（双语、6 语气、11 种结构）
 │       │   └── ai.js        # OpenAI 兼容调用 + markdown→HTML
-│       ├── data/            # 模板、设置存储
+│       ├── data/            # 模板、设置与文档存储
 │       ├── util/text.js     # HTML 白名单净化、字数统计等
-│       └── seed.js          # 首次播种
+│       └── store.js         # 本地 JSON 文件读写
 ├── client/                  # Vue 3 + Vite 前端
 │   └── src/
 │       ├── styles/          # MD3 设计令牌 (tokens) / 基础 / 组件样式
@@ -83,12 +83,11 @@ POST   /api/settings/test      供应商连接测试
 │       ├── views/           # Landing / Generator / Templates / History / Settings
 │       ├── router/          # vue-router
 │       └── store/app.js     # 轻量全局状态 + toast
-└── _1 _2 ai lumina_ai …     # 原始 demo 参考（未改动）
 ```
 
 ## 设计说明
 
-- **颜色/字体**：完全采用 DESIGN.md 的 MD3 色板与 Geist + Inter 双字体方案；主操作色 `#1A56DB`，柔和阴影 `0 4px 20px rgba(26,86,219,.05)`。
+- **颜色/字体**：样式令牌位于 `client/src/styles/tokens.css`，使用 MD3 色板与 Geist + Inter 双字体方案；主操作色 `#1A56DB`，柔和阴影 `0 4px 20px rgba(26,86,219,.05)`。
 - **圆角**：按 MD3 形状比例取小档——按钮/输入 8px、卡片/面板 12px、大容器/弹窗 16px，胶囊标签 999px（未使用大弧度）。
 - **响应式**：≥768px 固定侧边栏；移动端抽屉导航 + 底部 Tab 栏。
 
