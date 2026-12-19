@@ -1,0 +1,68 @@
+services:
+  app:
+    image: "${APP_IMAGE:-docker.cnb.cool/azurekiln/copywriter-studio:latest}"
+    container_name: "${COMPOSE_PROJECT_NAME:-copywriter-studio}-app"
+    restart: unless-stopped
+    init: true
+    env_file:
+      # Optional: copy .env.example to .env to override the Dockerfile ENV defaults.
+      - path: .env
+        required: false
+    ports:
+      # Default: publish to loopback only, reverse proxy (Nginx/Baota) in front.
+      - "${BIND_HOST:-127.0.0.1}:${APP_PORT:-3001}:${PORT:-3001}"
+    volumes:
+      # JSON datastore lives on the host: db.json / settings.json survive image updates.
+      - ./data:/app/data
+      - ./logs:/app/logs
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+      com.centurylinklabs.watchtower.scope: "${COMPOSE_PROJECT_NAME:-copywriter-studio}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+    # ----------------------------------------------------------------------
+    # Local source build (optional) — uncomment this block to build the image
+    # from the Dockerfile in this repo instead of pulling the prebuilt one.
+    # Requires the `build:` block and the local tag below; also disable
+    # Watchtower for this service so it never overwrites the local image.
+    #
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
+    # image: copywriter-studio:local
+    # pull_policy: build
+    # labels:
+    #   com.centurylinklabs.watchtower.enable: "false"
+    #
+    # Then run:
+    #   docker compose up -d --build
+    # ----------------------------------------------------------------------
+
+  watchtower:
+    image: nickfedor/watchtower:1.23.2
+    container_name: "${COMPOSE_PROJECT_NAME:-copywriter-studio}-watchtower"
+    restart: unless-stopped
+    # Target only this project's app container (label opt-in + project scope).
+    command: ["${COMPOSE_PROJECT_NAME:-copywriter-studio}-app"]
+    environment:
+      WATCHTOWER_LABEL_ENABLE: "true"
+      WATCHTOWER_SCOPE: "${COMPOSE_PROJECT_NAME:-copywriter-studio}"
+      WATCHTOWER_POLL_INTERVAL: "${WATCHTOWER_POLL_INTERVAL:-600}"
+      WATCHTOWER_CLEANUP: "true"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
+      com.centurylinklabs.watchtower.scope: "${COMPOSE_PROJECT_NAME:-copywriter-studio}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    # Disable auto-update entirely for local builds: uncomment to park the
+    # Watchtower service behind an opt-in profile.
+    # profiles: [auto-update]

@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+dist
+**/dist
+.git
+.gitignore
+logs
+data
+server/data
+*.md
+.env
+.dockerignore
+Dockerfile
+docker-compose*.yaml
