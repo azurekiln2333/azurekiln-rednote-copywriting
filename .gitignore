@@ -1,2 +1,31 @@
+# Dependencies
 node_modules/
+
+# Build artifacts & caches
+dist/
+client/dist/
+coverage/
+.vite/
+
+# Runtime data, logs & temp files
 server/data/*.json
+server/data/*.tmp
+/data/
+/logs/
+*.log
+
+# Local environment & secrets
+.env
+.env.*
+!**/.env.example
+
+# Project-local agent skills & hooks (globally mounted; do not track in repo)
+.agents/skills/
+.claude/skills/
+.claude/hooks/
+.codex/skills/
+.codex/hooks/
+.cursor/skills/
+.gemini/skills/
+.opencode/skills/
+.pi/skills/
